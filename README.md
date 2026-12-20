@@ -4,6 +4,13 @@ An interactive R Shiny app for teaching what null-hypothesis significance tests 
 
 Students can generate data under a known model, calculate a test statistic and p-value, and then repeat the same experiment many times. This makes the distinction between a single result, the null distribution, Type I error, and statistical power visible.
 
+## Open the app
+
+**[Launch the Hypothesis Testing app](https://tiagoamarques.github.io/illustratingNHST/)**
+
+The app runs directly in a modern web browser through Shinylive. The source code
+is available in this repository.
+
 ## Tests included
 
 1. One-sample t-test
@@ -56,23 +63,16 @@ The app uses only `shiny` beyond base R.
 | `IllustratingHypothesisTests.Rproj` | RStudio project configuration |
 | `.gitignore` | Excludes local session and deployment metadata |
 
-## Publish from GitHub
+## Publish with GitHub Pages
 
-The repository is ready for GitHub-connected deployment with [Posit Connect Cloud](https://connect.posit.cloud/):
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, exports the app
+with Shinylive and publishes it through GitHub Pages.
 
-1. Upload or push all repository files to GitHub.
-2. In Connect Cloud, choose **Publish → Shiny**.
-3. Select the repository and its `main` branch.
-4. Select `app.R` as the primary file.
-5. Enable **Automatically publish on push** if desired.
-6. Publish the app.
+In **Settings > Pages**, set the build source to **GitHub Actions**. The workflow
+can also be started manually from the repository's **Actions** tab.
 
-After changing package dependencies, regenerate and commit the manifest:
-
-```r
-install.packages("rsconnect")
-rsconnect::writeManifest(appDir = ".")
-```
+Because Shinylive runs R in the visitor's browser, the first load may take longer
+than an ordinary webpage. No continuously running Shiny server is required.
 
 ## Reproducibility
 
